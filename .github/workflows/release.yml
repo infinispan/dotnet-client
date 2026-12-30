@@ -81,7 +81,7 @@ jobs:
           dotnet msbuild docs.proj -t:PackageDocs
 
       - name: Create GitHub Release
-        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3
+        uses: softprops/action-gh-release@4b16ca36ffa01f3b44351ceb81325d21f48602d5 # v3
         with:
           tag_name: "v${{ inputs.version }}"
           files: |
@@ -90,7 +90,7 @@ jobs:
           generate_release_notes: true
 
       - name: Notify website
-        uses: peter-evans/repository-dispatch@28959ce8df70de7be546dd1250a005dd32156697 # v4
+        uses: peter-evans/repository-dispatch@3f40440ec41d4ddbb8d5547227de8c83cd0ca85d # v4
         with:
           token: ${{ secrets.API_TOKEN_GITHUB }}
           repository: infinispan/infinispan.github.io
